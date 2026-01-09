@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hybrid Gurukul - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1 class="logo-text">The Hybrid Gurukul</h1>
+                <p class="tagline">Education • Growth • Guidance</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="studentId">Student ID / Email</label>
+                    <input type="text" id="studentId" name="studentId" placeholder="Enter your Student ID or Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="login-hint">Use any credentials to login (mock authentication)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden until login) -->
+    <div id="appContainer" class="app-container hidden">
+        <!-- Navbar/Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-logo">The Hybrid Gurukul</h2>
+                <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a></li>
+                <li><a href="#profile" class="nav-item" data-page="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Student Profile</span>
+                </a></li>
+                <li><a href="#classes" class="nav-item" data-page="classes">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">My Classes</span>
+                </a></li>
+                <li><a href="#mentor" class="nav-item" data-page="mentor">
+                    <span class="nav-icon">🤝</span>
+                    <span class="nav-text">Mentor Sessions</span>
+                </a></li>
+                <li><a href="#achievements" class="nav-item" data-page="achievements">
+                    <span class="nav-icon">🏆</span>
+                    <span class="nav-text">Achievements</span>
+                </a></li>
+                <li><a href="#about" class="nav-item" data-page="about">
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-text">About Hybrid Gurukul</span>
+                </a></li>
+                <li><a href="#support" class="nav-item" data-page="support">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Contact / Support</span>
+                </a></li>
+                <li><a href="#logout" class="nav-item nav-item-logout" data-page="logout">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button id="hamburgerBtn" class="hamburger-btn" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="top-bar-right">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <div class="user-info">
+                        <span id="userName" class="user-name">Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Container -->
+            <div id="contentArea" class="content-area">
+                <!-- Dashboard Page (Default) -->
+                <section id="page-dashboard" class="page-content active">
+                    <div class="welcome-banner">
+                        <h2>Welcome back, <span id="welcomeName">Student</span>! 👋</h2>
+                        <p>Your journey of growth continues today</p>
+                    </div>
+
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <div class="card-icon">📅</div>
+                            <div class="card-content">
+                                <h3>Today's Classes</h3>
+                                <p class="card-value" id="todayClasses">2</p>
+                                <p class="card-label">Scheduled</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-icon">🤝</div>
+                            <div class="card-content">
+                                <h3>Mentor Session</h3>
+                                <p class="card-value" id="mentorStatus">Upcoming</p>
+                                <p class="card-label">Tomorrow, 4 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-icon">📈</div>
+                            <div class="card-content">
+                                <h3>Progress</h3>
+                                <p class="card-value">85%</p>
+                                <p class="card-label">This Month</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card card-emotional">
+                            <div class="card-icon">💚</div>
+                            <div class="card-content">
+                                <h3>Emotional Check-in</h3>
+                                <p class="card-value">How are you feeling today?</p>
+                                <button class="btn btn-small">Check In</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span class="activity-icon">✅</span>
+                                <div class="activity-details">
+                                    <p><strong>Completed:</strong> Mathematics Assignment</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">📚</span>
+                                <div class="activity-details">
+                                    <p><strong>Attended:</strong> Science Class</p>
+                                    <span class="activity-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">🤝</span>
+                                <div class="activity-details">
+                                    <p><strong>Mentor Session:</strong> Discussion on goals</p>
+                                    <span class="activity-time">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Page -->
+                <section id="page-profile" class="page-content">
+                    <h2>Student Profile</h2>
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <span class="avatar-text">👤</span>
+                            </div>
+                            <div class="profile-info">
+                                <h3 id="profileName">Student Name</h3>
+                                <p id="profileClass">Class 10</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-form">
+                            <div class="form-section">
+                                <h4>Personal Information</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileNameInput">Full Name</label>
+                                        <input type="text" id="profileNameInput" class="form-input" placeholder="Enter full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileEmailInput">Email</label>
+                                        <input type="email" id="profileEmailInput" class="form-input" placeholder="student@example.com">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileClassInput">Class/Grade</label>
+                                        <input type="text" id="profileClassInput" class="form-input" placeholder="Class 10">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profilePhoneInput">Phone Number</label>
+                                        <input type="tel" id="profilePhoneInput" class="form-input" placeholder="+91 1234567890">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Mentor Information</h4>
+                                <div class="mentor-card">
+                                    <div class="mentor-info">
+                                        <span class="mentor-icon">👨‍🏫</span>
+                                        <div>
+                                            <p class="mentor-name">Rahul Sharma (Bhaiya)</p>
+                                            <p class="mentor-subject">Mathematics & Life Skills</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-small">Contact Mentor</button>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Classes Page -->
+                <section id="page-classes" class="page-content">
+                    <h2>My Classes</h2>
+                    <div class="classes-container">
+                        <div class="classes-tabs">
+                            <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+                            <button class="tab-btn" data-tab="completed">Completed</button>
+                        </div>
+
+                        <div class="classes-content">
+                            <div id="tab-upcoming" class="tab-content active">
+                                <div class="class-card">
+                                    <div class="class-header">
+                                        <span class="class-subject">📐 Mathematics</span>
+                                        <span class="class-status status-upcoming">Upcoming</span>
+                                    </div>
+                                    <div class="class-details">
+                                        <p><strong>Time:</strong> Today, 10:00 AM - 11:30 AM</p>
+                                        <p><strong>Teacher:</strong> Mrs. Priya Singh</p>
+                                        <p><strong>Topic:</strong> Algebra - Quadratic Equations</p>
+                                    </div>
+                                    <div class="class-actions">
+                                        <button class="btn btn-small">View Details</button>
+                                    </div>
+                                </div>
+
+                                <div class="class-card">
+                                    <div class="class-header">
+                                        <span class="class-subject">🔬 Science</span>
+                                        <span class="class-status status-upcoming">Upcoming</span>
+                                    </div>
+                                    <div class="class-details">
+                                        <p><strong>Time:</strong> Today, 2:00 PM - 3:30 PM</p>
+                                        <p><strong>Teacher:</strong> Mr. Amit Kumar</p>
+                                        <p><strong>Topic:</strong> Chemistry - Chemical Reactions</p>
+                                    </div>
+                                    <div class="class-actions">
+                                        <button class="btn btn-small">View Details</button>
+                                    </div>
+                                </div>
+
+                                <div class="class-card">
+                                    <div class="class-header">
+                                        <span class="class-subject">📖 English</span>
+                                        <span class="class-status status-upcoming">Upcoming</span>
+                                    </div>
+                                    <div class="class-details">
+                                        <p><strong>Time:</strong> Tomorrow, 9:00 AM - 10:30 AM</p>
+                                        <p><strong>Teacher:</strong> Ms. Anjali Verma</p>
+                                        <p><strong>Topic:</strong> Literature - Poetry Analysis</p>
+                                    </div>
+                                    <div class="class-actions">
+                                        <button class="btn btn-small">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-completed" class="tab-content">
+                                <div class="class-card">
+                                    <div class="class-header">
+                                        <span class="class-subject">📐 Mathematics</span>
+                                        <span class="class-status status-completed">Completed</span>
+                                    </div>
+                                    <div class="class-details">
+                                        <p><strong>Date:</strong> Yesterday, 10:00 AM - 11:30 AM</p>
+                                        <p><strong>Teacher:</strong> Mrs. Priya Singh</p>
+                                        <p><strong>Topic:</strong> Geometry - Triangles</p>
+                                    </div>
+                                    <div class="class-actions">
+                                        <button class="btn btn-small">View Recording</button>
+                                        <button class="btn btn-small btn-secondary">View Notes</button>
+                                    </div>
+                                </div>
+
+                                <div class="class-card">
+                                    <div class="class-header">
+                                        <span class="class-subject">🔬 Science</span>
+                                        <span class="class-status status-completed">Completed</span>
+                                    </div>
+                                    <div class="class-details">
+                                        <p><strong>Date:</strong> 2 days ago, 2:00 PM - 3:30 PM</p>
+                                        <p><strong>Teacher:</strong> Mr. Amit Kumar</p>
+                                        <p><strong>Topic:</strong> Physics - Motion</p>
+                                    </div>
+                                    <div class="class-actions">
+                                        <button class="btn btn-small">View Recording</button>
+                                        <button class="btn btn-small btn-secondary">View Notes</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mentor Sessions Page -->
+                <section id="page-mentor" class="page-content">
+                    <h2>Mentor Sessions</h2>
+                    <div class="mentor-sessions-container">
+                        <div class="mentor-info-card">
+                            <div class="mentor-profile">
+                                <div class="mentor-avatar-large">👨‍🏫</div>
+                                <div>
+                                    <h3>Rahul Sharma</h3>
+                                    <p class="mentor-role">Your Mentor (Bhaiya)</p>
+                                    <p class="mentor-bio">Focused on academic excellence and personal growth</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sessions-list">
+                            <h3>Upcoming Sessions</h3>
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <span class="session-date">📅 Tomorrow, 4:00 PM</span>
+                                    <span class="session-status status-upcoming">Scheduled</span>
+                                </div>
+                                <div class="session-details">
+                                    <p><strong>Duration:</strong> 45 minutes</p>
+                                    <p><strong>Focus Areas:</strong> Goal Setting, Study Strategies</p>
+                                </div>
+                                <div class="session-actions">
+                                    <button class="btn btn-small">View Details</button>
+                                    <button class="btn btn-small btn-secondary">Reschedule</button>
+                                </div>
+                            </div>
+
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <span class="session-date">📅 Next Week, Tuesday, 4:00 PM</span>
+                                    <span class="session-status status-upcoming">Scheduled</span>
+                                </div>
+                                <div class="session-details">
+                                    <p><strong>Duration:</strong> 45 minutes</p>
+                                    <p><strong>Focus Areas:</strong> Academic Progress Review</p>
+                                </div>
+                                <div class="session-actions">
+                                    <button class="btn btn-small">View Details</button>
+                                    <button class="btn btn-small btn-secondary">Reschedule</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sessions-list">
+                            <h3>Previous Sessions</h3>
+                            <div class="session-card">
+                                <div class="session-header">
+                                    <span class="session-date">📅 Last Week, Tuesday, 4:00 PM</span>
+                                    <span class="session-status status-completed">Completed</span>
+                                </div>
+                                <div class="session-details">
+                                    <p><strong>Notes:</strong> Discussed time management and exam preparation strategies. Set goals for the month.</p>
+                                </div>
+                                <div class="session-actions">
+                                    <button class="btn btn-small btn-secondary">View Full Notes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Achievements Page -->
+                <section id="page-achievements" class="page-content">
+                    <h2>Achievements & Milestones</h2>
+                    <div class="achievements-container">
+                        <div class="progress-overview">
+                            <div class="progress-card">
+                                <h3>Overall Progress</h3>
+                                <div class="progress-circle">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                                        <circle class="progress-ring-fill" cx="60" cy="60" r="54"></circle>
+                                    </svg>
+                                    <div class="progress-percentage">85%</div>
+                                </div>
+                                <p>Keep up the great work!</p>
+                            </div>
+                        </div>
+
+                        <div class="badges-section">
+                            <h3>Badges Earned</h3>
+                            <div class="badges-grid">
+                                <div class="badge-card">
+                                    <div class="badge-icon">⭐</div>
+                                    <h4>Star Student</h4>
+                                    <p>Perfect attendance this month</p>
+                                </div>
+                                <div class="badge-card">
+                                    <div class="badge-icon">📚</div>
+                                    <h4>Dedicated Learner</h4>
+                                    <p>Completed 50 assignments</p>
+                                </div>
+                                <div class="badge-card">
+                                    <div class="badge-icon">🎯</div>
+                                    <h4>Goal Achiever</h4>
+                                    <p>Achieved all monthly goals</p>
+                                </div>
+                                <div class="badge-card badge-locked">
+                                    <div class="badge-icon">🏆</div>
+                                    <h4>Top Performer</h4>
+                                    <p>Score 95% in final exams</p>
+                                    <span class="badge-lock">Locked</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="milestones-section">
+                            <h3>Academic Milestones</h3>
+                            <div class="milestones-timeline">
+                                <div class="milestone-item completed">
+                                    <div class="milestone-marker"></div>
+                                    <div class="milestone-content">
+                                        <h4>Completed Mathematics Module</h4>
+                                        <p>Algebra & Geometry fundamentals</p>
+                                        <span class="milestone-date">2 weeks ago</span>
+                                    </div>
+                                </div>
+                                <div class="milestone-item completed">
+                                    <div class="milestone-marker"></div>
+                                    <div class="milestone-content">
+                                        <h4>Science Project Submitted</h4>
+                                        <p>Chemistry experiment documentation</p>
+                                        <span class="milestone-date">1 month ago</span>
+                                    </div>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-marker"></div>
+                                    <div class="milestone-content">
+                                        <h4>English Literature Essay</h4>
+                                        <p>Due next week</p>
+                                        <span class="milestone-date">In Progress</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Page -->
+                <section id="page-about" class="page-content">
+                    <h2>About The Hybrid Gurukul</h2>
+                    <div class="about-container">
+                        <div class="about-hero">
+                            <h3>Education • Growth • Guidance</h3>
+                            <p class="about-tagline">Empowering students through holistic learning and mentorship</p>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Our Mission</h3>
+                            <p>The Hybrid Gurukul is dedicated to fostering not just academic excellence, but holistic development of every student. We believe in the traditional values of mentorship combined with modern educational practices.</p>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>What We Offer</h3>
+                            <div class="features-grid">
+                                <div class="feature-card">
+                                    <div class="feature-icon">📚</div>
+                                    <h4>Structured Learning</h4>
+                                    <p>Well-organized classes with clear schedules and learning paths</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🤝</div>
+                                    <h4>One-to-One Mentorship</h4>
+                                    <p>Personal guidance from dedicated Bhaiya/Didi mentors</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">💚</div>
+                                    <h4>Emotional Support</h4>
+                                    <p>Caring for your emotional and moral well-being</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">📈</div>
+                                    <h4>Progress Tracking</h4>
+                                    <p>Monitor your growth and celebrate achievements</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Our Values</h3>
+                            <ul class="values-list">
+                                <li><strong>Integrity:</strong> Honest and ethical approach to learning</li>
+                                <li><strong>Growth Mindset:</strong> Continuous improvement and resilience</li>
+                                <li><strong>Compassion:</strong> Understanding and supporting each student's journey</li>
+                                <li><strong>Excellence:</strong> Striving for the best in academics and character</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Get Started</h3>
+                            <p>Join The Hybrid Gurukul today and embark on a transformative educational journey with personalized mentorship and structured learning.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Support Page -->
+                <section id="page-support" class="page-content">
+                    <h2>Contact & Support</h2>
+                    <div class="support-container">
+                        <div class="support-info">
+                            <h3>We're Here to Help</h3>
+                            <p>Have questions or need assistance? Reach out to us through any of the channels below.</p>
+                            
+                            <div class="contact-methods">
+                                <div class="contact-card">
+                                    <div class="contact-icon">📧</div>
+                                    <h4>Email Support</h4>
+                                    <p>support@hybridgurukul.com</p>
+                                    <p class="contact-hours">Response within 24 hours</p>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">📞</div>
+                                    <h4>Phone Support</h4>
+                                    <p>+91 1800-123-4567</p>
+                                    <p class="contact-hours">Mon-Fri, 9 AM - 6 PM IST</p>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">💬</div>
+                                    <h4>Live Chat</h4>
+                                    <p>Available in-app</p>
+                                    <p class="contact-hours">Mon-Fri, 10 AM - 8 PM IST</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="support-form-container">
+                            <h3>Send us a Message</h3>
+                            <form id="supportForm" class="support-form">
+                                <div class="form-group">
+                                    <label for="supportName">Your Name</label>
+                                    <input type="text" id="supportName" class="form-input" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="supportEmail">Your Email</label>
+                                    <input type="email" id="supportEmail" class="form-input" placeholder="your.email@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="supportSubject">Subject</label>
+                                    <select id="supportSubject" class="form-input" required>
+                                        <option value="">Select a topic</option>
+                                        <option value="technical">Technical Issue</option>
+                                        <option value="academic">Academic Query</option>
+                                        <option value="mentor">Mentor-related</option>
+                                        <option value="account">Account Issue</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="supportMessage">Message</label>
+                                    <textarea id="supportMessage" class="form-input form-textarea" rows="5" placeholder="Describe your issue or question..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                                <p class="form-hint">We'll get back to you as soon as possible!</p>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Edge Hover Trigger -->
+        <div id="edgeTrigger" class="edge-trigger"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
