@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Hybrid Gurukul - Student Portal</title>
+    <meta name="description" content="Holistic learning platform with mentorship and structured education">
+    <meta name="theme-color" content="#2563eb">
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
 </head>
 <body>
     <!-- Login Page -->
@@ -17,14 +21,30 @@
             <form id="loginForm" class="login-form">
                 <div class="form-group">
                     <label for="studentId">Student ID / Email</label>
-                    <input type="text" id="studentId" name="studentId" placeholder="Enter your Student ID or Email" required>
+                    <input type="text" id="studentId" name="studentId" 
+                           placeholder="Enter your Student ID or Email" 
+                           autocomplete="username" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" 
+                               placeholder="Enter your password" 
+                               autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" aria-label="Show password">
+                            👁️
+                        </button>
+                    </div>
+                    <p class="password-hint">Use "demo" as password for demo mode</p>
                 </div>
                 <button type="submit" class="btn btn-primary">Login</button>
-                <p class="login-hint">Use any credentials to login (mock authentication)</p>
+                <div class="login-footer">
+                    <p class="demo-note">Demo Mode: Use any email and password "demo"</p>
+                    <div class="online-status" id="onlineStatus">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+                </div>
             </form>
         </div>
     </div>
@@ -54,6 +74,10 @@
                     <span class="nav-icon">📚</span>
                     <span class="nav-text">My Classes</span>
                 </a></li>
+                <li><a href="#planner" class="nav-item" data-page="planner">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Study Planner</span>
+                </a></li>
                 <li><a href="#mentor" class="nav-item" data-page="mentor">
                     <span class="nav-icon">🤝</span>
                     <span class="nav-text">Mentor Sessions</span>
@@ -62,12 +86,12 @@
                     <span class="nav-icon">🏆</span>
                     <span class="nav-text">Achievements</span>
                 </a></li>
-                <li><a href="#about" class="nav-item" data-page="about">
-                    <span class="nav-icon">ℹ️</span>
-                    <span class="nav-text">About Hybrid Gurukul</span>
+                <li><a href="#forum" class="nav-item" data-page="forum">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Discussion Forum</span>
                 </a></li>
                 <li><a href="#support" class="nav-item" data-page="support">
-                    <span class="nav-icon">💬</span>
+                    <span class="nav-icon">🛟</span>
                     <span class="nav-text">Contact / Support</span>
                 </a></li>
                 <li><a href="#logout" class="nav-item nav-item-logout" data-page="logout">
@@ -75,6 +99,18 @@
                     <span class="nav-text">Logout</span>
                 </a></li>
             </ul>
+            <div class="sidebar-footer">
+                <div class="user-quick-info">
+                    <span class="quick-avatar">👤</span>
+                    <span id="sidebarUserName" class="quick-name">Student</span>
+                </div>
+                <div class="storage-info">
+                    <div class="storage-bar">
+                        <div class="storage-fill" style="width: 65%"></div>
+                    </div>
+                    <span class="storage-text">65% used</span>
+                </div>
+            </div>
         </nav>
 
         <!-- Main Content Area -->
@@ -87,17 +123,41 @@
                         <span></span>
                         <span></span>
                     </button>
-                    <h1 class="page-title">Dashboard</h1>
+                    <div>
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle" id="currentDate">Loading...</p>
+                    </div>
                 </div>
                 <div class="top-bar-right">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-                        <span class="theme-icon">🌙</span>
-                    </button>
-                    <div class="user-info">
-                        <span id="userName" class="user-name">Student</span>
+                    <div class="top-bar-actions">
+                        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                            <span class="theme-icon">🌙</span>
+                        </button>
+                        <button id="notificationBtn" class="icon-btn notification-btn" aria-label="Notifications">
+                            <span class="notification-icon">🔔</span>
+                            <span id="notificationCount" class="notification-badge hidden">0</span>
+                        </button>
+                        <div class="user-info">
+                            <span id="userName" class="user-name">Student</span>
+                            <div class="user-status" id="userStatus">
+                                <span class="status-dot online"></span>
+                                <span class="status-text">Active</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </header>
+
+            <!-- Notification Center -->
+            <div id="notificationCenter" class="notification-center hidden">
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                    <button class="notification-clear" id="clearNotifications">Clear All</button>
+                </div>
+                <div class="notification-list" id="notificationList">
+                    <!-- Notifications will be added here -->
+                </div>
+            </div>
 
             <!-- Dynamic Content Container -->
             <div id="contentArea" class="content-area">
@@ -106,9 +166,29 @@
                     <div class="welcome-banner">
                         <h2>Welcome back, <span id="welcomeName">Student</span>! 👋</h2>
                         <p>Your journey of growth continues today</p>
+                        <div class="mood-tracker">
+                            <p>How are you feeling today?</p>
+                            <div class="mood-options">
+                                <button class="mood-option" data-mood="happy">😊 Happy</button>
+                                <button class="mood-option" data-mood="neutral">😐 Neutral</button>
+                                <button class="mood-option" data-mood="sad">😔 Sad</button>
+                                <button class="mood-option" data-mood="tired">😴 Tired</button>
+                                <button class="mood-option" data-mood="excited">😃 Excited</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="dashboard-cards">
+                        <div class="dashboard-card card-live">
+                            <div class="card-icon">🔴</div>
+                            <div class="card-content">
+                                <h3>Live Now</h3>
+                                <p class="card-value" id="liveClasses">1</p>
+                                <p class="card-label">Join Mathematics Class</p>
+                            </div>
+                            <button class="btn btn-small btn-live">Join Now</button>
+                        </div>
+
                         <div class="dashboard-card">
                             <div class="card-icon">📅</div>
                             <div class="card-content">
@@ -135,39 +215,63 @@
                                 <p class="card-label">This Month</p>
                             </div>
                         </div>
-
-                        <div class="dashboard-card card-emotional">
-                            <div class="card-icon">💚</div>
-                            <div class="card-content">
-                                <h3>Emotional Check-in</h3>
-                                <p class="card-value">How are you feeling today?</p>
-                                <button class="btn btn-small">Check In</button>
-                            </div>
-                        </div>
                     </div>
 
-                    <div class="recent-activity">
-                        <h3>Recent Activity</h3>
-                        <div class="activity-list">
-                            <div class="activity-item">
-                                <span class="activity-icon">✅</span>
-                                <div class="activity-details">
-                                    <p><strong>Completed:</strong> Mathematics Assignment</p>
-                                    <span class="activity-time">2 hours ago</span>
+                    <div class="dashboard-grid">
+                        <div class="recent-activity">
+                            <div class="section-header">
+                                <h3>Recent Activity</h3>
+                                <button class="btn-text">View All</button>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <span class="activity-icon">✅</span>
+                                    <div class="activity-details">
+                                        <p><strong>Completed:</strong> Mathematics Assignment</p>
+                                        <span class="activity-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <span class="activity-icon">📚</span>
+                                    <div class="activity-details">
+                                        <p><strong>Attended:</strong> Science Class</p>
+                                        <span class="activity-time">Yesterday</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <span class="activity-icon">🤝</span>
+                                    <div class="activity-details">
+                                        <p><strong>Mentor Session:</strong> Discussion on goals</p>
+                                        <span class="activity-time">3 days ago</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="activity-item">
-                                <span class="activity-icon">📚</span>
-                                <div class="activity-details">
-                                    <p><strong>Attended:</strong> Science Class</p>
-                                    <span class="activity-time">Yesterday</span>
+                        </div>
+
+                        <div class="study-stats">
+                            <div class="section-header">
+                                <h3>Study Statistics</h3>
+                            </div>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value">24</span>
+                                    <span class="stat-label">Hours This Week</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">94%</span>
+                                    <span class="stat-label">Attendance</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">Assignments Done</span>
                                 </div>
                             </div>
-                            <div class="activity-item">
-                                <span class="activity-icon">🤝</span>
-                                <div class="activity-details">
-                                    <p><strong>Mentor Session:</strong> Discussion on goals</p>
-                                    <span class="activity-time">3 days ago</span>
+                            <div class="study-timer">
+                                <h4>Current Study Session</h4>
+                                <div class="timer-display" id="studyTimer">00:00:00</div>
+                                <div class="timer-controls">
+                                    <button class="btn btn-small" id="startTimer">Start Timer</button>
+                                    <button class="btn btn-small btn-secondary" id="stopTimer" disabled>Stop</button>
                                 </div>
                             </div>
                         </div>
@@ -176,15 +280,22 @@
 
                 <!-- Profile Page -->
                 <section id="page-profile" class="page-content">
-                    <h2>Student Profile</h2>
+                    <div class="page-header">
+                        <h2>Student Profile</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="exportProfile">Export Data</button>
+                        </div>
+                    </div>
                     <div class="profile-container">
                         <div class="profile-header">
                             <div class="profile-avatar">
                                 <span class="avatar-text">👤</span>
+                                <button class="avatar-upload" aria-label="Upload photo">📷</button>
                             </div>
                             <div class="profile-info">
                                 <h3 id="profileName">Student Name</h3>
                                 <p id="profileClass">Class 10</p>
+                                <p class="profile-email" id="profileEmail">student@example.com</p>
                             </div>
                         </div>
 
@@ -211,6 +322,30 @@
                                         <input type="tel" id="profilePhoneInput" class="form-input" placeholder="+91 1234567890">
                                     </div>
                                 </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileBirthday">Date of Birth</label>
+                                        <input type="date" id="profileBirthday" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileCity">City</label>
+                                        <input type="text" id="profileCity" class="form-input" placeholder="Your city">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Education Details</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileSchool">School Name</label>
+                                        <input type="text" id="profileSchool" class="form-input" placeholder="Your school">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileBoard">Education Board</label>
+                                        <input type="text" id="profileBoard" class="form-input" placeholder="CBSE/ICSE/State">
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="form-section">
@@ -221,13 +356,29 @@
                                         <div>
                                             <p class="mentor-name">Rahul Sharma (Bhaiya)</p>
                                             <p class="mentor-subject">Mathematics & Life Skills</p>
+                                            <p class="mentor-contact">📧 rahul.sharma@hybridgurukul.com</p>
                                         </div>
                                     </div>
-                                    <button class="btn btn-small">Contact Mentor</button>
+                                    <div class="mentor-actions">
+                                        <button class="btn btn-small">Schedule Meeting</button>
+                                        <button class="btn btn-small btn-secondary">Send Message</button>
+                                    </div>
                                 </div>
                             </div>
 
+                            <div class="form-section">
+                                <h4>File Upload</h4>
+                                <div class="file-upload-zone" id="fileUploadZone">
+                                    <span class="upload-icon">📁</span>
+                                    <p>Drop your files here or click to upload</p>
+                                    <input type="file" id="fileInput" multiple style="display: none;">
+                                    <button class="btn btn-small" id="browseFiles">Browse Files</button>
+                                </div>
+                                <div id="fileList" class="file-list"></div>
+                            </div>
+
                             <div class="form-actions">
+                                <button class="btn btn-secondary" id="resetProfile">Reset</button>
                                 <button class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
                             </div>
                         </div>
@@ -236,91 +387,108 @@
 
                 <!-- Classes Page -->
                 <section id="page-classes" class="page-content">
-                    <h2>My Classes</h2>
+                    <div class="page-header">
+                        <h2>My Classes</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="syncCalendar">Sync Calendar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="live-class-section">
+                        <h3>🔴 Live Classes Now</h3>
+                        <div class="live-class-card">
+                            <div class="live-badge">LIVE</div>
+                            <div class="live-class-info">
+                                <h4>Mathematics - Algebra Session</h4>
+                                <div class="live-details">
+                                    <p><strong>Teacher:</strong> Mrs. Priya Singh</p>
+                                    <p><strong>Duration:</strong> 45 minutes remaining</p>
+                                    <p><strong>Participants:</strong> 24 students online</p>
+                                </div>
+                                <div class="live-actions">
+                                    <button class="btn btn-live">Join Class</button>
+                                    <button class="btn btn-secondary">View Recording</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="classes-container">
                         <div class="classes-tabs">
                             <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
                             <button class="tab-btn" data-tab="completed">Completed</button>
+                            <button class="tab-btn" data-tab="recordings">Recordings</button>
                         </div>
 
                         <div class="classes-content">
                             <div id="tab-upcoming" class="tab-content active">
+                                <!-- Upcoming classes -->
                                 <div class="class-card">
                                     <div class="class-header">
                                         <span class="class-subject">📐 Mathematics</span>
-                                        <span class="class-status status-upcoming">Upcoming</span>
+                                        <span class="class-status status-upcoming">Today, 10:00 AM</span>
                                     </div>
                                     <div class="class-details">
-                                        <p><strong>Time:</strong> Today, 10:00 AM - 11:30 AM</p>
+                                        <p><strong>Topic:</strong> Quadratic Equations</p>
                                         <p><strong>Teacher:</strong> Mrs. Priya Singh</p>
-                                        <p><strong>Topic:</strong> Algebra - Quadratic Equations</p>
+                                        <p><strong>Duration:</strong> 1.5 hours</p>
                                     </div>
                                     <div class="class-actions">
-                                        <button class="btn btn-small">View Details</button>
+                                        <button class="btn btn-small">Add to Calendar</button>
+                                        <button class="btn btn-small btn-secondary">View Materials</button>
                                     </div>
                                 </div>
 
                                 <div class="class-card">
                                     <div class="class-header">
                                         <span class="class-subject">🔬 Science</span>
-                                        <span class="class-status status-upcoming">Upcoming</span>
+                                        <span class="class-status status-upcoming">Today, 2:00 PM</span>
                                     </div>
                                     <div class="class-details">
-                                        <p><strong>Time:</strong> Today, 2:00 PM - 3:30 PM</p>
+                                        <p><strong>Topic:</strong> Chemical Reactions</p>
                                         <p><strong>Teacher:</strong> Mr. Amit Kumar</p>
-                                        <p><strong>Topic:</strong> Chemistry - Chemical Reactions</p>
+                                        <p><strong>Duration:</strong> 1.5 hours</p>
                                     </div>
                                     <div class="class-actions">
-                                        <button class="btn btn-small">View Details</button>
-                                    </div>
-                                </div>
-
-                                <div class="class-card">
-                                    <div class="class-header">
-                                        <span class="class-subject">📖 English</span>
-                                        <span class="class-status status-upcoming">Upcoming</span>
-                                    </div>
-                                    <div class="class-details">
-                                        <p><strong>Time:</strong> Tomorrow, 9:00 AM - 10:30 AM</p>
-                                        <p><strong>Teacher:</strong> Ms. Anjali Verma</p>
-                                        <p><strong>Topic:</strong> Literature - Poetry Analysis</p>
-                                    </div>
-                                    <div class="class-actions">
-                                        <button class="btn btn-small">View Details</button>
+                                        <button class="btn btn-small">Add to Calendar</button>
+                                        <button class="btn btn-small btn-secondary">View Materials</button>
                                     </div>
                                 </div>
                             </div>
 
                             <div id="tab-completed" class="tab-content">
+                                <!-- Completed classes -->
                                 <div class="class-card">
                                     <div class="class-header">
                                         <span class="class-subject">📐 Mathematics</span>
                                         <span class="class-status status-completed">Completed</span>
                                     </div>
                                     <div class="class-details">
-                                        <p><strong>Date:</strong> Yesterday, 10:00 AM - 11:30 AM</p>
-                                        <p><strong>Teacher:</strong> Mrs. Priya Singh</p>
+                                        <p><strong>Date:</strong> Yesterday, 10:00 AM</p>
                                         <p><strong>Topic:</strong> Geometry - Triangles</p>
                                     </div>
                                     <div class="class-actions">
                                         <button class="btn btn-small">View Recording</button>
-                                        <button class="btn btn-small btn-secondary">View Notes</button>
+                                        <button class="btn btn-small btn-secondary">Download Notes</button>
+                                        <button class="btn btn-small btn-secondary">Rate Session</button>
                                     </div>
                                 </div>
+                            </div>
 
-                                <div class="class-card">
-                                    <div class="class-header">
-                                        <span class="class-subject">🔬 Science</span>
-                                        <span class="class-status status-completed">Completed</span>
+                            <div id="tab-recordings" class="tab-content">
+                                <!-- Recordings -->
+                                <div class="recording-card">
+                                    <div class="recording-header">
+                                        <span class="recording-subject">📐 Mathematics</span>
+                                        <span class="recording-duration">1:28:45</span>
                                     </div>
-                                    <div class="class-details">
-                                        <p><strong>Date:</strong> 2 days ago, 2:00 PM - 3:30 PM</p>
-                                        <p><strong>Teacher:</strong> Mr. Amit Kumar</p>
-                                        <p><strong>Topic:</strong> Physics - Motion</p>
+                                    <div class="recording-details">
+                                        <p><strong>Date Recorded:</strong> Jan 15, 2024</p>
+                                        <p><strong>Topic:</strong> Algebra Fundamentals</p>
                                     </div>
-                                    <div class="class-actions">
-                                        <button class="btn btn-small">View Recording</button>
-                                        <button class="btn btn-small btn-secondary">View Notes</button>
+                                    <div class="recording-actions">
+                                        <button class="btn btn-small">Play</button>
+                                        <button class="btn btn-small btn-secondary">Download</button>
                                     </div>
                                 </div>
                             </div>
@@ -328,9 +496,73 @@
                     </div>
                 </section>
 
+                <!-- Study Planner Page -->
+                <section id="page-planner" class="page-content">
+                    <div class="page-header">
+                        <h2>Study Planner</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="generateSchedule">Generate Weekly Schedule</button>
+                            <button class="btn btn-secondary" id="exportSchedule">Export as PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="planner-container">
+                        <div class="planner-controls">
+                            <button class="btn btn-small" id="prevWeek">← Previous</button>
+                            <span class="planner-week" id="currentWeek">Week of Jan 22, 2024</span>
+                            <button class="btn btn-small" id="nextWeek">Next →</button>
+                        </div>
+
+                        <div class="weekly-planner">
+                            <div class="planner-grid" id="plannerGrid">
+                                <!-- Generated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="study-goals">
+                            <h3>Weekly Goals</h3>
+                            <div class="goals-list">
+                                <div class="goal-item">
+                                    <input type="checkbox" id="goal1" class="goal-checkbox">
+                                    <label for="goal1">Complete Mathematics assignment</label>
+                                </div>
+                                <div class="goal-item">
+                                    <input type="checkbox" id="goal2" class="goal-checkbox">
+                                    <label for="goal2">Revise Science chapter 5</label>
+                                </div>
+                                <div class="goal-item">
+                                    <input type="checkbox" id="goal3" class="goal-checkbox">
+                                    <label for="goal3">Practice English essay writing</label>
+                                </div>
+                            </div>
+                            <div class="goal-input">
+                                <input type="text" id="newGoal" placeholder="Add a new goal...">
+                                <button class="btn btn-small" id="addGoal">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="study-tips">
+                            <h3>Study Tips</h3>
+                            <ul class="tips-list">
+                                <li>📚 Study in 25-minute intervals with 5-minute breaks</li>
+                                <li>💧 Stay hydrated while studying</li>
+                                <li>🌿 Take short walks between study sessions</li>
+                                <li>🎯 Set specific, achievable goals for each session</li>
+                                <li>📝 Review notes within 24 hours of class</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- Mentor Sessions Page -->
                 <section id="page-mentor" class="page-content">
-                    <h2>Mentor Sessions</h2>
+                    <div class="page-header">
+                        <h2>Mentor Sessions</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="scheduleSession">Schedule New Session</button>
+                        </div>
+                    </div>
+
                     <div class="mentor-sessions-container">
                         <div class="mentor-info-card">
                             <div class="mentor-profile">
@@ -338,7 +570,12 @@
                                 <div>
                                     <h3>Rahul Sharma</h3>
                                     <p class="mentor-role">Your Mentor (Bhaiya)</p>
-                                    <p class="mentor-bio">Focused on academic excellence and personal growth</p>
+                                    <p class="mentor-bio">Focused on academic excellence and personal growth. Specializes in Mathematics and study strategies.</p>
+                                    <div class="mentor-stats">
+                                        <span class="mentor-stat">🎯 24 Sessions</span>
+                                        <span class="mentor-stat">⭐ 4.9/5 Rating</span>
+                                        <span class="mentor-stat">📚 2 Years Experience</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -353,25 +590,12 @@
                                 <div class="session-details">
                                     <p><strong>Duration:</strong> 45 minutes</p>
                                     <p><strong>Focus Areas:</strong> Goal Setting, Study Strategies</p>
+                                    <p><strong>Meeting Link:</strong> <a href="#" class="meeting-link">Click to join</a></p>
                                 </div>
                                 <div class="session-actions">
-                                    <button class="btn btn-small">View Details</button>
+                                    <button class="btn btn-small">Join Session</button>
                                     <button class="btn btn-small btn-secondary">Reschedule</button>
-                                </div>
-                            </div>
-
-                            <div class="session-card">
-                                <div class="session-header">
-                                    <span class="session-date">📅 Next Week, Tuesday, 4:00 PM</span>
-                                    <span class="session-status status-upcoming">Scheduled</span>
-                                </div>
-                                <div class="session-details">
-                                    <p><strong>Duration:</strong> 45 minutes</p>
-                                    <p><strong>Focus Areas:</strong> Academic Progress Review</p>
-                                </div>
-                                <div class="session-actions">
-                                    <button class="btn btn-small">View Details</button>
-                                    <button class="btn btn-small btn-secondary">Reschedule</button>
+                                    <button class="btn btn-small btn-secondary">Cancel</button>
                                 </div>
                             </div>
                         </div>
@@ -385,9 +609,71 @@
                                 </div>
                                 <div class="session-details">
                                     <p><strong>Notes:</strong> Discussed time management and exam preparation strategies. Set goals for the month.</p>
+                                    <div class="session-rating">
+                                        <span class="rating-label">Your Rating:</span>
+                                        <span class="rating-stars">★★★★☆</span>
+                                    </div>
                                 </div>
                                 <div class="session-actions">
                                     <button class="btn btn-small btn-secondary">View Full Notes</button>
+                                    <button class="btn btn-small btn-secondary">Download Resources</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Discussion Forum Section -->
+                        <div class="forum-section">
+                            <h3>Peer Discussion Forum</h3>
+                            <div class="forum-topic">
+                                <div class="topic-header">
+                                    <span class="topic-badge">📚 Math Help</span>
+                                    <span class="topic-time">2 hours ago</span>
+                                </div>
+                                <div class="topic-content">
+                                    <h4>Quadratic equations problem solving</h4>
+                                    <p>Can someone help me understand how to solve quadratic equations using the quadratic formula?</p>
+                                    <div class="topic-meta">
+                                        <span class="topic-author">Posted by: Student123</span>
+                                        <span class="topic-replies">12 replies</span>
+                                    </div>
+                                </div>
+                                <div class="topic-actions">
+                                    <button class="btn btn-small">Reply</button>
+                                    <button class="btn btn-small btn-secondary">View Discussion</button>
+                                </div>
+                            </div>
+
+                            <div class="forum-topic">
+                                <div class="topic-header">
+                                    <span class="topic-badge">🔬 Science</span>
+                                    <span class="topic-time">1 day ago</span>
+                                </div>
+                                <div class="topic-content">
+                                    <h4>Chemistry practical tips</h4>
+                                    <p>Looking for tips on how to prepare for the chemistry practical exam next week.</p>
+                                    <div class="topic-meta">
+                                        <span class="topic-author">Posted by: ScienceLearner</span>
+                                        <span class="topic-replies">8 replies</span>
+                                    </div>
+                                </div>
+                                <div class="topic-actions">
+                                    <button class="btn btn-small">Reply</button>
+                                    <button class="btn btn-small btn-secondary">View Discussion</button>
+                                </div>
+                            </div>
+
+                            <div class="new-topic">
+                                <h4>Start a New Discussion</h4>
+                                <div class="topic-form">
+                                    <input type="text" id="topicTitle" placeholder="Topic title" class="form-input">
+                                    <textarea id="topicContent" placeholder="What would you like to discuss?" class="form-textarea"></textarea>
+                                    <select id="topicCategory" class="form-input">
+                                        <option value="math">Mathematics</option>
+                                        <option value="science">Science</option>
+                                        <option value="english">English</option>
+                                        <option value="general">General</option>
+                                    </select>
+                                    <button class="btn btn-primary" id="postTopic">Post Discussion</button>
                                 </div>
                             </div>
                         </div>
@@ -396,7 +682,13 @@
 
                 <!-- Achievements Page -->
                 <section id="page-achievements" class="page-content">
-                    <h2>Achievements & Milestones</h2>
+                    <div class="page-header">
+                        <h2>Achievements & Milestones</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="shareAchievements">Share Progress</button>
+                        </div>
+                    </div>
+                    
                     <div class="achievements-container">
                         <div class="progress-overview">
                             <div class="progress-card">
@@ -410,6 +702,33 @@
                                 </div>
                                 <p>Keep up the great work!</p>
                             </div>
+                            
+                            <div class="subject-progress">
+                                <h4>Subject-wise Progress</h4>
+                                <div class="subject-bars">
+                                    <div class="subject-bar">
+                                        <span class="subject-label">Mathematics</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span class="subject-percent">85%</span>
+                                    </div>
+                                    <div class="subject-bar">
+                                        <span class="subject-label">Science</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 78%"></div>
+                                        </div>
+                                        <span class="subject-percent">78%</span>
+                                    </div>
+                                    <div class="subject-bar">
+                                        <span class="subject-label">English</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 92%"></div>
+                                        </div>
+                                        <span class="subject-percent">92%</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="badges-section">
@@ -419,16 +738,19 @@
                                     <div class="badge-icon">⭐</div>
                                     <h4>Star Student</h4>
                                     <p>Perfect attendance this month</p>
+                                    <span class="badge-date">Earned: Jan 15</span>
                                 </div>
                                 <div class="badge-card">
                                     <div class="badge-icon">📚</div>
                                     <h4>Dedicated Learner</h4>
                                     <p>Completed 50 assignments</p>
+                                    <span class="badge-date">Earned: Jan 10</span>
                                 </div>
                                 <div class="badge-card">
                                     <div class="badge-icon">🎯</div>
                                     <h4>Goal Achiever</h4>
                                     <p>Achieved all monthly goals</p>
+                                    <span class="badge-date">Earned: Jan 5</span>
                                 </div>
                                 <div class="badge-card badge-locked">
                                     <div class="badge-icon">🏆</div>
@@ -458,7 +780,7 @@
                                         <span class="milestone-date">1 month ago</span>
                                     </div>
                                 </div>
-                                <div class="milestone-item">
+                                <div class="milestone-item current">
                                     <div class="milestone-marker"></div>
                                     <div class="milestone-content">
                                         <h4>English Literature Essay</h4>
@@ -468,69 +790,117 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
 
-                <!-- About Page -->
-                <section id="page-about" class="page-content">
-                    <h2>About The Hybrid Gurukul</h2>
-                    <div class="about-container">
-                        <div class="about-hero">
-                            <h3>Education • Growth • Guidance</h3>
-                            <p class="about-tagline">Empowering students through holistic learning and mentorship</p>
-                        </div>
-
-                        <div class="about-section">
-                            <h3>Our Mission</h3>
-                            <p>The Hybrid Gurukul is dedicated to fostering not just academic excellence, but holistic development of every student. We believe in the traditional values of mentorship combined with modern educational practices.</p>
-                        </div>
-
-                        <div class="about-section">
-                            <h3>What We Offer</h3>
-                            <div class="features-grid">
-                                <div class="feature-card">
-                                    <div class="feature-icon">📚</div>
-                                    <h4>Structured Learning</h4>
-                                    <p>Well-organized classes with clear schedules and learning paths</p>
+                        <div class="stats-section">
+                            <h3>Study Statistics</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-icon">⏱️</div>
+                                    <div class="stat-content">
+                                        <h4>Total Study Time</h4>
+                                        <p class="stat-value">156 hours</p>
+                                        <p class="stat-label">This semester</p>
+                                    </div>
                                 </div>
-                                <div class="feature-card">
-                                    <div class="feature-icon">🤝</div>
-                                    <h4>One-to-One Mentorship</h4>
-                                    <p>Personal guidance from dedicated Bhaiya/Didi mentors</p>
+                                <div class="stat-card">
+                                    <div class="stat-icon">📝</div>
+                                    <div class="stat-content">
+                                        <h4>Assignments</h4>
+                                        <p class="stat-value">42 completed</p>
+                                        <p class="stat-label">94% on time</p>
+                                    </div>
                                 </div>
-                                <div class="feature-card">
-                                    <div class="feature-icon">💚</div>
-                                    <h4>Emotional Support</h4>
-                                    <p>Caring for your emotional and moral well-being</p>
-                                </div>
-                                <div class="feature-card">
-                                    <div class="feature-icon">📈</div>
-                                    <h4>Progress Tracking</h4>
-                                    <p>Monitor your growth and celebrate achievements</p>
+                                <div class="stat-card">
+                                    <div class="stat-icon">🎓</div>
+                                    <div class="stat-content">
+                                        <h4>Classes Attended</h4>
+                                        <p class="stat-value">96</p>
+                                        <p class="stat-label">97% attendance</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </section>
 
-                        <div class="about-section">
-                            <h3>Our Values</h3>
-                            <ul class="values-list">
-                                <li><strong>Integrity:</strong> Honest and ethical approach to learning</li>
-                                <li><strong>Growth Mindset:</strong> Continuous improvement and resilience</li>
-                                <li><strong>Compassion:</strong> Understanding and supporting each student's journey</li>
-                                <li><strong>Excellence:</strong> Striving for the best in academics and character</li>
-                            </ul>
+                <!-- Discussion Forum Page -->
+                <section id="page-forum" class="page-content">
+                    <div class="page-header">
+                        <h2>Discussion Forum</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="newDiscussion">New Discussion</button>
+                            <div class="search-box">
+                                <input type="text" placeholder="Search discussions..." id="forumSearch">
+                                <button class="search-btn">🔍</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forum-container">
+                        <div class="forum-categories">
+                            <h3>Categories</h3>
+                            <div class="category-list">
+                                <button class="category-btn active" data-category="all">All Topics</button>
+                                <button class="category-btn" data-category="math">📐 Mathematics</button>
+                                <button class="category-btn" data-category="science">🔬 Science</button>
+                                <button class="category-btn" data-category="english">📖 English</button>
+                                <button class="category-btn" data-category="general">💬 General</button>
+                                <button class="category-btn" data-category="help">❓ Help & Support</button>
+                            </div>
                         </div>
 
-                        <div class="about-section">
-                            <h3>Get Started</h3>
-                            <p>Join The Hybrid Gurukul today and embark on a transformative educational journey with personalized mentorship and structured learning.</p>
+                        <div class="forum-content">
+                            <div class="forum-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalTopics">24</span>
+                                    <span class="stat-label">Topics</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalReplies">156</span>
+                                    <span class="stat-label">Replies</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="activeUsers">42</span>
+                                    <span class="stat-label">Active Users</span>
+                                </div>
+                            </div>
+
+                            <div class="topics-list" id="topicsList">
+                                <!-- Topics will be loaded here -->
+                            </div>
+
+                            <div class="popular-topics">
+                                <h3>Popular This Week</h3>
+                                <div class="popular-list">
+                                    <div class="popular-topic">
+                                        <span class="popular-badge">🔥</span>
+                                        <div class="popular-content">
+                                            <h4>Exam preparation tips</h4>
+                                            <span class="popular-replies">45 replies</span>
+                                        </div>
+                                    </div>
+                                    <div class="popular-topic">
+                                        <span class="popular-badge">🔥</span>
+                                        <div class="popular-content">
+                                            <h4>Time management strategies</h4>
+                                            <span class="popular-replies">32 replies</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- Support Page -->
                 <section id="page-support" class="page-content">
-                    <h2>Contact & Support</h2>
+                    <div class="page-header">
+                        <h2>Contact & Support</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="viewFAQ">View FAQ</button>
+                        </div>
+                    </div>
+                    
                     <div class="support-container">
                         <div class="support-info">
                             <h3>We're Here to Help</h3>
@@ -542,19 +912,28 @@
                                     <h4>Email Support</h4>
                                     <p>support@hybridgurukul.com</p>
                                     <p class="contact-hours">Response within 24 hours</p>
+                                    <button class="btn btn-small">Send Email</button>
                                 </div>
                                 <div class="contact-card">
                                     <div class="contact-icon">📞</div>
                                     <h4>Phone Support</h4>
                                     <p>+91 1800-123-4567</p>
                                     <p class="contact-hours">Mon-Fri, 9 AM - 6 PM IST</p>
+                                    <button class="btn btn-small">Call Now</button>
                                 </div>
                                 <div class="contact-card">
                                     <div class="contact-icon">💬</div>
                                     <h4>Live Chat</h4>
                                     <p>Available in-app</p>
                                     <p class="contact-hours">Mon-Fri, 10 AM - 8 PM IST</p>
+                                    <button class="btn btn-small" id="startChat">Start Chat</button>
                                 </div>
+                            </div>
+
+                            <div class="emergency-contact">
+                                <h4>Emergency Contact</h4>
+                                <p>For urgent academic or technical issues outside business hours:</p>
+                                <p class="emergency-number">📱 +91 9876543210</p>
                             </div>
                         </div>
 
@@ -577,12 +956,27 @@
                                         <option value="academic">Academic Query</option>
                                         <option value="mentor">Mentor-related</option>
                                         <option value="account">Account Issue</option>
+                                        <option value="billing">Billing/Payment</option>
                                         <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="supportPriority">Priority</label>
+                                    <select id="supportPriority" class="form-input">
+                                        <option value="low">Low</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="high">High</option>
+                                        <option value="urgent">Urgent</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
                                     <label for="supportMessage">Message</label>
                                     <textarea id="supportMessage" class="form-input form-textarea" rows="5" placeholder="Describe your issue or question..." required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="supportAttachment">Attachment (Optional)</label>
+                                    <input type="file" id="supportAttachment" class="form-input">
+                                    <p class="file-hint">Maximum file size: 10MB</p>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Send Message</button>
                                 <p class="form-hint">We'll get back to you as soon as possible!</p>
@@ -595,8 +989,45 @@
 
         <!-- Edge Hover Trigger -->
         <div id="edgeTrigger" class="edge-trigger"></div>
+
+        <!-- Back to Top Button -->
+        <button id="backToTop" class="back-to-top" aria-label="Back to top">
+            ↑
+        </button>
+
+        <!-- Offline Indicator -->
+        <div id="offlineIndicator" class="offline-indicator hidden">
+            <span class="offline-icon">📶</span>
+            <span class="offline-text">You are offline. Some features may be limited.</span>
+        </div>
+    </div>
+
+    <!-- Session Timeout Modal -->
+    <div id="sessionModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Session Expiring Soon</h3>
+            <p>Your session will expire in <span id="sessionCountdown">60</span> seconds due to inactivity.</p>
+            <div class="modal-actions">
+                <button id="extendSession" class="btn btn-primary">Stay Logged In</button>
+                <button id="logoutNow" class="btn btn-secondary">Logout Now</button>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>
+    <script>
+        // Register service worker for offline functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
